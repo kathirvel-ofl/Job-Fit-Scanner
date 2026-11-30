@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scan history</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 30px auto; padding: 0 16px; color: #1f2933; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #cbd2d9; padding: 8px; text-align: left; font-size: 14px; vertical-align: top; }
+    th { background: #1f3a5f; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Scan history</h1>
+  <p><a href="/">Back to scanner</a></p>
+  {% if scans %}
+  <table>
+    <tr><th>Date</th><th>Job title</th><th>Score</th><th>Result</th><th>Matched</th><th>Missing</th></tr>
+    {% for s in scans %}
+    <tr>
+      <td>{{ s.created_at }}</td><td>{{ s.job_title }}</td><td>{{ s.percent }}%</td>
+      <td>{{ s.label }}</td><td>{{ s.matched }}</td><td>{{ s.missing }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No scans yet. Run a scan and it will show up here.</p>
+  {% endif %}
+</body>
+</html>
