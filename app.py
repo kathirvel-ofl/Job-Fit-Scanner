@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from flask import Flask, render_template, request
+from flask import Flask, jsonify, render_template, request
 
 from scanner.database import ScanHistory
 from scanner.scorer import FitScorer
@@ -33,6 +33,15 @@ def index():
 @app.route("/history")
 def show_history():
     return render_template("history.html", scans=history.all())
+
+@app.route("/api/scan", methods=["POST"])
+def api_scan():
+    data = request.get_json(silent=True) or {}
+    resume_text = data.get("resume", "")
+    job_text = data.get("job", "")
+    if not resume_text.strip() or not job_text.strip():
+        return jsonify({"error": "Both 'resume' and 'job' are required."}), 400
+    return jsonify(scorer.score(resume_text, job_text))
 
 
 if __name__ == "__main__":
