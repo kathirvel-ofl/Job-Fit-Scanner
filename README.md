@@ -30,7 +30,7 @@ scanner/scorer.py      FitScorer: calculates the match score
 scanner/database.py    ScanHistory: saves and reads scans in SQLite
 data/skills.json       Skills and their alternative words
 templates/             HTML pages (scanner and history)
-tests/                 pytest tests (13)
+tests/                 pytest tests (15)
 ```
 
 ## How to run
@@ -49,6 +49,24 @@ Then open http://127.0.0.1:5000 in your browser.
 ```
 python -m pytest
 ```
+
+## API
+
+The scanner also has a small JSON API, so other programs can use it.
+
+`POST /api/scan` with a JSON body:
+
+```json
+{"resume": "Python SQL Excel Git", "job": "Python SQL Power BI Tableau"}
+```
+
+It returns the score and skills as JSON:
+
+```json
+{"percent": 50, "label": "Possible fit - improve first", "matched": ["Python", "SQL"], "missing": ["Power BI", "Tableau"], "extra": ["Excel", "Git"], "job_skill_count": 4}
+```
+
+If the resume or the job is empty, it returns an error message with status 400.
 
 ## Limitations
 
