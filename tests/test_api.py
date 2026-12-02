@@ -22,3 +22,9 @@ def test_api_rejects_missing_job():
     response = client().post("/api/scan", json={"resume": "Python"})
     assert response.status_code == 400
     assert "error" in response.get_json()
+
+
+def test_api_rejects_missing_resume():
+    response = client().post("/api/scan", json={"job": "Python"})
+    assert response.status_code == 400
+    assert "error" in response.get_json()
